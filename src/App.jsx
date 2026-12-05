@@ -13,14 +13,13 @@ import RotatingText from './components/RotatingText';
 import SpecularButton from './components/SpecularButton';
 import CountUp from './components/CountUp';
 import BranchedMenu from './components/BranchedMenu';
-import FlexCarousel from './components/FlexCarousel';
 import FolderFloat from './components/FolderFloat';
 
 import {
-  CAROUSEL_ITEMS,
   PRINCIPLES_ITEMS,
   PROFILE,
   PROJECTS,
+  SHIP_LOG,
   STACK_ITEMS
 } from './data/portfolioData';
 
@@ -46,6 +45,8 @@ export default function App() {
   const [selectedId, setSelectedId] = useState(PROJECTS[0].id);
   const [pickedStack, setPickedStack] = useState('');
   const [pickedRule, setPickedRule] = useState('');
+  const [copiedClone, setCopiedClone] = useState('');
+  const [copiedEmail, setCopiedEmail] = useState(false);
 
   const activeProject = useMemo(
     () => PROJECTS.find(p => p.id === selectedId) ?? PROJECTS[0],
@@ -54,6 +55,29 @@ export default function App() {
 
   const scrollTo = id => {
     document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+  };
+
+  const copyText = async (text, onDone) => {
+    try {
+      await navigator.clipboard.writeText(text);
+      onDone();
+    } catch {
+      // Fallback ignored if clipboard permission is unavailable
+    }
+  };
+
+  const handleCopyClone = () => {
+    copyText(activeProject.cloneCmd, () => {
+      setCopiedClone(activeProject.id);
+      setTimeout(() => setCopiedClone(''), 1800);
+    });
+  };
+
+  const handleCopyEmail = () => {
+    copyText(PROFILE.email, () => {
+      setCopiedEmail(true);
+      setTimeout(() => setCopiedEmail(false), 2000);
+    });
   };
 
   return (
@@ -66,7 +90,6 @@ export default function App() {
         <nav className="px-nav" aria-label="Primary">
           <a href="#stats">Metrics</a>
           <a href="#work">Projects</a>
-          <a href="#showcase">Showcase</a>
           <a href="#stack">Stack</a>
           <a href="#contact">Contact</a>
         </nav>
@@ -79,9 +102,9 @@ export default function App() {
             shape="horizon"
             characters=" .:-=+*#%@"
             cellSize={16}
-            density={0.85}
-            glyphOpacity={0.9}
-            gradientOpacity={0.75}
+            density={0.88}
+            glyphOpacity={0.92}
+            gradientOpacity={0.8}
             glow={0.35}
             speed={0.85}
             clickEffect="wave"
@@ -109,17 +132,18 @@ export default function App() {
           </div>
 
           <div className="hero__role-line">
-            <span>Shipping</span>
+            <span>Building:</span>
             <RotatingText
               texts={PROFILE.rotatingRoles}
               effect="slide"
               direction="up"
               highlight
-              highlightColor="#38bdf8"
+              highlightColor="#121723"
               staggerFrom="last"
               staggerDuration={0.02}
               rotationInterval={2200}
               mainClassName="hero__rotating"
+              style={{ color: '#38bdf8' }}
             />
           </div>
 
@@ -164,7 +188,7 @@ export default function App() {
 
           <div className="stats-grid">
             {PROFILE.stats.map(stat => (
-              <div key={stat.label} className="stat-card">
+              <div key={stat.label} className="px-card stat-card">
                 <CountUp
                   from={0}
                   to={stat.value}
@@ -188,7 +212,7 @@ export default function App() {
           </div>
 
           <div className="explorer">
-            <div className="explorer__menu">
+            <div className="px-card explorer__menu">
               <BranchedMenu
                 items={MENU_ITEMS}
                 defaultOpen={[0, 1]}
@@ -197,7 +221,7 @@ export default function App() {
                 color="#e6edf3"
                 accentColor="#38bdf8"
                 lineColor="#232b3e"
-                width={240}
+                width={230}
                 rowHeight={38}
                 indent={38}
                 radius={2}
@@ -205,7 +229,7 @@ export default function App() {
               />
             </div>
 
-            <article className="explorer__window">
+            <article className="px-card explorer__window">
               <div className="window-bar">
                 <span className="window-bar__dots" aria-hidden="true">
                   <span style={{ background: '#f43f5e' }} />
@@ -218,136 +242,169 @@ export default function App() {
               </div>
 
               <div className="window-body">
-                <div className="project-top">
+                <div className="explorer__split">
                   <div>
-                    <h3>{activeProject.title}</h3>
-                    <p className="project-sub">{activeProject.subtitle}</p>
+                    <div className="project-top">
+                      <h3>{activeProject.title}</h3>
+                      <p className="project-sub">{activeProject.subtitle}</p>
+                    </div>
+
+                    <p className="project-summary">{activeProject.summary}</p>
+
+                    <ul className="project-facts">
+                      {activeProject.facts.map(fact => (
+                        <li key={fact}>{fact}</li>
+                      ))}
+                    </ul>
+
+                    <div className="tag-row">
+                      {activeProject.stack.map(tag => (
+                        <span key={tag} className="px-tag">
+                          {tag}
+                        </span>
+                      ))}
+                    </div>
+
+                    <a
+                      className="repo-link"
+                      href={activeProject.repo}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      Open {activeProject.id} on GitHub →
+                    </a>
+                  </div>
+
+                  <div className="preview-pane">
+                    <div className="preview-frame">
+                      <img
+                        src={activeProject.image}
+                        alt={activeProject.imageAlt}
+                        loading="lazy"
+                      />
+                    </div>
+                    <div className="clone-bar">
+                      <code className="clone-bar__cmd" title={activeProject.cloneCmd}>
+                        $ {activeProject.cloneCmd}
+                      </code>
+                      <button
+                        type="button"
+                        className="clone-bar__btn"
+                        data-copied={copiedClone === activeProject.id ? '' : undefined}
+                        onClick={handleCopyClone}
+                      >
+                        {copiedClone === activeProject.id ? 'COPIED' : 'COPY'}
+                      </button>
+                    </div>
                   </div>
                 </div>
-
-                <p className="project-summary">{activeProject.summary}</p>
-
-                <ul className="project-facts">
-                  {activeProject.facts.map(fact => (
-                    <li key={fact}>{fact}</li>
-                  ))}
-                </ul>
-
-                <div className="tag-row">
-                  {activeProject.stack.map(tag => (
-                    <span key={tag} className="px-tag">
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-
-                <a
-                  className="repo-link"
-                  href={activeProject.repo}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  Open {activeProject.id} on GitHub →
-                </a>
               </div>
             </article>
           </div>
         </section>
 
-        <section id="showcase" className="px-section" aria-labelledby="showcase-h">
-          <div className="section-head">
-            <h2 id="showcase-h">03 // VISUAL DECK</h2>
-            <p>Drag, scroll, or click a card to focus.</p>
-          </div>
-
-          <div className="carousel-frame">
-            <FlexCarousel
-              items={CAROUSEL_ITEMS}
-              preset="ribbon"
-              intro="rise"
-              cardHeight={0.54}
-              gap={16}
-              radius={2}
-              squeeze={0.18}
-              focusOnClick
-              captions
-            />
-          </div>
-        </section>
-
         <section id="stack" className="px-section" aria-labelledby="stack-h">
           <div className="section-head">
-            <h2 id="stack-h">04 // STACK &amp; RULES</h2>
-            <p>Hover or click a folder to unpack the pills.</p>
+            <h2 id="stack-h">03 // STACK &amp; SHIP LOG</h2>
+            <p>Interactive folders + recent GitHub activity.</p>
           </div>
 
-          <div className="folders-grid">
-            <div className="folder-box">
-              <FolderFloat
-                items={STACK_ITEMS}
-                label="Core Stack"
-                sublabel="8 tools"
-                trigger="hover"
-                closeOnSelect={false}
-                physics
-                drift={0.45}
-                onSelect={val => setPickedStack(val)}
-                folderColor="#121723"
-                frontColor="#1b2336"
-                paperColor="#38bdf8"
-                itemColor="#07080d"
-                itemTextColor="#38bdf8"
-                labelColor="#e6edf3"
-                radius={4}
-                spread={175}
-              />
-              <div className="folder-box__hint">
-                {pickedStack ? (
-                  <>
-                    Selected tool: <strong>{pickedStack}</strong>
-                  </>
-                ) : (
-                  'Drag pills around or click one'
-                )}
+          <div className="stack-grid">
+            <div className="folders-pair">
+              <div className="px-card folder-box">
+                <FolderFloat
+                  items={STACK_ITEMS}
+                  label="Core Stack"
+                  sublabel="8 tools"
+                  trigger="hover"
+                  closeOnSelect={false}
+                  physics
+                  drift={0.45}
+                  onSelect={val => setPickedStack(val)}
+                  folderColor="#121723"
+                  frontColor="#1b2336"
+                  paperColor="#38bdf8"
+                  itemColor="#07080d"
+                  itemTextColor="#38bdf8"
+                  labelColor="#e6edf3"
+                  width={184}
+                  height={136}
+                  radius={4}
+                  spread={150}
+                />
+                <div className="folder-box__hint">
+                  {pickedStack ? (
+                    <>
+                      Tool: <strong>{pickedStack}</strong>
+                    </>
+                  ) : (
+                    'Hover / drag pills'
+                  )}
+                </div>
+              </div>
+
+              <div className="px-card folder-box">
+                <FolderFloat
+                  items={PRINCIPLES_ITEMS}
+                  label="How I Build"
+                  sublabel="4 rules"
+                  trigger="hover"
+                  closeOnSelect={false}
+                  physics
+                  drift={0.45}
+                  onSelect={val => setPickedRule(val)}
+                  folderColor="#121723"
+                  frontColor="#1b2336"
+                  paperColor="#34d399"
+                  itemColor="#07080d"
+                  itemTextColor="#34d399"
+                  labelColor="#e6edf3"
+                  width={184}
+                  height={136}
+                  radius={4}
+                  spread={150}
+                />
+                <div className="folder-box__hint">
+                  {pickedRule ? (
+                    <>
+                      Rule: <strong>{pickedRule}</strong>
+                    </>
+                  ) : (
+                    'Deterministic defaults'
+                  )}
+                </div>
               </div>
             </div>
 
-            <div className="folder-box">
-              <FolderFloat
-                items={PRINCIPLES_ITEMS}
-                label="How I Build"
-                sublabel="4 rules"
-                trigger="hover"
-                closeOnSelect={false}
-                physics
-                drift={0.45}
-                onSelect={val => setPickedRule(val)}
-                folderColor="#121723"
-                frontColor="#1b2336"
-                paperColor="#34d399"
-                itemColor="#07080d"
-                itemTextColor="#34d399"
-                labelColor="#e6edf3"
-                radius={4}
-                spread={175}
-              />
-              <div className="folder-box__hint">
-                {pickedRule ? (
-                  <>
-                    Rule: <strong>{pickedRule}</strong>
-                  </>
-                ) : (
-                  'Zero buzzwords, deterministic defaults'
-                )}
+            <div className="px-card ship-log">
+              <div className="ship-log__head">
+                <span className="ship-log__title">RECENT_SHIP_LOG</span>
+                <span className="ship-log__meta">github.com/Hackedghost64</span>
               </div>
+              <ul className="ship-log__list">
+                {SHIP_LOG.map(item => (
+                  <li key={item.repo} className="ship-log__row">
+                    <a
+                      className="ship-log__repo"
+                      href={`https://github.com/Hackedghost64/${item.repo}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      {item.repo}
+                    </a>
+                    <span className="ship-log__lang">[{item.lang}]</span>
+                    <span className="ship-log__note">{item.note}</span>
+                  </li>
+                ))}
+              </ul>
             </div>
           </div>
         </section>
 
         <section id="contact" className="px-section px-section--last" aria-labelledby="contact-h">
-          <div className="contact-box">
+          <div className="px-card contact-box">
             <div>
-              <h2 id="contact-h">05 // CONTACT</h2>
+              <h2 id="contact-h">04 // CONTACT</h2>
               <p>Direct email or GitHub. No forms, no trackers.</p>
             </div>
             <div className="contact-actions">
@@ -359,11 +416,9 @@ export default function App() {
                 textColor="#e6edf3"
                 lineColor="#34d399"
                 baseColor="#232b3e"
-                onClick={() => {
-                  window.location.href = `mailto:${PROFILE.email}`;
-                }}
+                onClick={handleCopyEmail}
               >
-                {PROFILE.email}
+                {copiedEmail ? '[COPIED] ' + PROFILE.email : 'Copy ' + PROFILE.email}
               </SpecularButton>
               <SpecularButton
                 size="md"
