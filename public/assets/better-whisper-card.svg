@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" shape-rendering="crispEdges">
+  <rect width="800" height="600" fill="#07080d"/>
+  <rect x="40" y="60" width="720" height="480" fill="#0d111a" stroke="#34d399" stroke-width="4"/>
+  <rect x="40" y="60" width="720" height="44" fill="#131926"/>
+  <text x="64" y="88" fill="#34d399" font-family="monospace" font-size="18" font-weight="bold">BETTER WHISPER // OFFLINE ANDROID ASR</text>
+  <g transform="translate(80,144)">
+    <rect x="0" y="0" width="24" height="80" fill="#38bdf8"/>
+    <rect x="36" y="-24" width="24" height="128" fill="#34d399"/>
+    <rect x="72" y="-44" width="24" height="168" fill="#38bdf8"/>
+    <rect x="108" y="-12" width="24" height="104" fill="#34d399"/>
+    <rect x="144" y="-56" width="24" height="192" fill="#38bdf8"/>
+    <rect x="180" y="-20" width="24" height="120" fill="#34d399"/>
+    <rect x="216" y="10" width="24" height="60" fill="#38bdf8"/>
+    <rect x="252" y="-32" width="24" height="144" fill="#34d399"/>
+  </g>
+  <rect x="420" y="130" width="300" height="170" fill="#07080d" stroke="#22283a" stroke-width="3"/>
+  <text x="440" y="166" fill="#e6edf3" font-family="monospace" font-size="15">ENGINE: PHONON-2</text>
+  <text x="440" y="198" fill="#34d399" font-family="monospace" font-size="15">SIZE:   ~164 MB</text>
+  <text x="440" y="230" fill="#38bdf8" font-family="monospace" font-size="15">ARCH:   FastConformer-TDT</text>
+  <text x="440" y="262" fill="#8b949e" font-family="monospace" font-size="15">CLOUD:  0 BYTES SENT</text>
+  <rect x="80" y="370" width="640" height="120" fill="#07080d" stroke="#38bdf8" stroke-width="3"/>
+  <text x="104" y="408" fill="#8b949e" font-family="monospace" font-size="15">[FLOW BUBBLE] -&gt; Accessibility Injection</text>
+  <text x="104" y="448" fill="#e6edf3" font-family="monospace" font-size="18">&gt; "ship deterministic code without cloud latency"</text>
+</svg>
