@@ -140,22 +140,22 @@ export const PROJECTS = [
     ]
   },
   {
-    id: 'next-toppers_desktop',
-    kicker: '04 · Desktop & proxy',
-    title: 'next-toppers',
-    subtitle: 'AES-128 stream proxy & Linux Electron client',
+    id: 'movie-app',
+    kicker: '04 · Streaming & TV',
+    title: 'movie-app',
+    subtitle: 'Flutter Android/TV client, FastAPI proxy & mbx TUI',
     description:
-      'Native Linux desktop client with an integrated local proxy for VideoCrypt AES-128 decrypted HLS playback and OTP auth.',
-    tags: ['Electron', 'AES-128'],
-    repo: 'https://github.com/Hackedghost64/next-toppers_desktop',
-    cloneCmd: 'git clone https://github.com/Hackedghost64/next-toppers_desktop.git',
-    stack: ['JavaScript', 'Electron', 'AES-128 HLS Proxy', 'Linux (Wayland / X11)', 'PDF Viewer'],
+      'Reverse-engineered streaming monorepo pairing a Flutter Android & 10-foot TV client with a FastAPI proxy gateway and mbx TUI.',
+    tags: ['Flutter', 'FastAPI'],
+    repo: 'https://github.com/Hackedghost64/movie-app',
+    cloneCmd: 'git clone https://github.com/Hackedghost64/movie-app.git',
+    stack: ['Dart', 'Flutter', 'Kotlin', 'Python', 'FastAPI', 'Textual TUI'],
     visualType: 'rings',
-    visualHeader: { left: 'AES-128 proxy · Local isolation' },
+    visualHeader: { left: 'FastAPI relay · 10-foot TV', right: '● Active' },
     facts: [
-      'Integrated local low-latency HTTP proxy decrypting VideoCrypt AES-128 HLS streams in real time',
-      'Automated SMS OTP login with persistent sessions and integrated PDF / DPP notes downloader',
-      'Native Linux desktop registration for GNOME/KDE with Wayland and X11 support'
+      'Cross-platform Flutter client featuring Netflix-style mobile & Android TV spatial navigation',
+      'Python FastAPI streaming gateway & local stream relay with self-healing protocol extraction',
+      'Global mbx terminal TUI & CLI supporting one-shot mpv/VLC playback and offline downloads'
     ]
   },
   {
@@ -235,13 +235,6 @@ export const ALL_REPOS = [
     pushed: '2026-11',
     summary: 'Test-gated continual learning harness with multi-slot PEFT LoRA routing and homeostatic loop control.',
     url: 'https://github.com/Hackedghost64/neocortex'
-  },
-  {
-    name: 'next-toppers_desktop',
-    lang: 'JavaScript · Electron',
-    pushed: '2026-11',
-    summary: 'Native Linux desktop client with VideoCrypt AES-128 local proxy decryption and in-app PDF reader.',
-    url: 'https://github.com/Hackedghost64/next-toppers_desktop'
   },
   {
     name: 'book-understanding-short',
@@ -328,8 +321,8 @@ export const STACK_GROUPS = [
     items: ['Python', 'Kotlin', 'Dart', 'TypeScript / JS', 'C / C++', 'Rust']
   },
   {
-    label: 'Mobile & Desktop',
-    items: ['Android', 'Jetpack Compose', 'Flutter', 'Android NDK / JNI', 'Electron']
+    label: 'Mobile & TV',
+    items: ['Android', 'Jetpack Compose', 'Flutter', 'Android NDK / JNI', 'Android TV']
   },
   {
     label: 'AI & Speech',

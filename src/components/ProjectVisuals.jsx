@@ -5,7 +5,6 @@ import astDotAccent from '../assets/figma/ast-dot-accent.svg';
 import ring150 from '../assets/figma/ring-150.svg';
 import ring230 from '../assets/figma/ring-230.svg';
 import ring320 from '../assets/figma/ring-320.svg';
-import lockIcon from '../assets/figma/lock-icon.svg';
 import { EASE_EXPO, SPRING_UI, VIEWPORT_ONCE } from './MotionPrimitives';
 
 export function AstTreeVisual({ fileName, nodes }) {
@@ -158,12 +157,44 @@ export function ProjectVisual({ project, isHovered }) {
       <>
         <div className="project-card__visual-head">
           <span className="visual-label-muted">{project.visualHeader.left}</span>
+          {project.visualHeader.right && (
+            <span className="visual-label-accent">{project.visualHeader.right}</span>
+          )}
         </div>
         <div className="rings-stage" aria-hidden="true">
           <img src={ring150} alt="" width={150} height={150} className="ring-svg ring-svg--150" />
           <img src={ring230} alt="" width={230} height={230} className="ring-svg ring-svg--230" />
           <img src={ring320} alt="" width={320} height={320} className="ring-svg ring-svg--320" />
-          <img src={lockIcon} alt="" width={72} height={72} className="lock-emblem" />
+          <svg
+            className="lock-emblem"
+            width="72"
+            height="72"
+            viewBox="0 0 72 72"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <rect
+              x="12"
+              y="18"
+              width="48"
+              height="34"
+              rx="6"
+              stroke="#D6FF4D"
+              strokeWidth="3.2"
+            />
+            <path
+              d="M31 28L44 35L31 42V28Z"
+              stroke="#D6FF4D"
+              strokeWidth="3.2"
+              strokeLinejoin="round"
+            />
+            <path
+              d="M26 58H46"
+              stroke="#D6FF4D"
+              strokeWidth="3.2"
+              strokeLinecap="round"
+            />
+          </svg>
         </div>
       </>
     );

@@ -1,5 +1,12 @@
-import { useState } from 'react';
-import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
+import { useRef, useState } from 'react';
+import {
+  AnimatePresence,
+  motion,
+  useMotionValue,
+  useReducedMotion,
+  useSpring,
+  useTransform
+} from 'motion/react';
 import heroGlow from '../assets/figma/hero-glow.svg';
 import terminalDot from '../assets/figma/terminal-dot.svg';
 import divyamHero from '../assets/divyam-hero.png';
@@ -8,8 +15,34 @@ import { EASE_EXPO, SPRING_UI } from './MotionPrimitives';
 
 export default function Hero() {
   const [sessionIndex, setSessionIndex] = useState(0);
+  const heroRef = useRef(null);
   const reduced = useReducedMotion();
   const activeSession = PROFILE.terminalSessions[sessionIndex];
+
+  const pointerX = useMotionValue(0);
+  const pointerY = useMotionValue(0);
+  const smoothX = useSpring(pointerX, { stiffness: 120, damping: 24, mass: 0.65 });
+  const smoothY = useSpring(pointerY, { stiffness: 120, damping: 24, mass: 0.65 });
+
+  const portraitX = useTransform(smoothX, [-1, 1], [-18, 18]);
+  const portraitY = useTransform(smoothY, [-1, 1], [-3, 0]);
+  const portraitRotate = useTransform(smoothX, [-1, 1], [-1.3, 1.3]);
+  const glowX = useTransform(smoothX, [-1, 1], [14, -14]);
+  const glowY = useTransform(smoothY, [-1, 1], [10, -10]);
+
+  const handleMouseMove = event => {
+    if (reduced || !heroRef.current) return;
+    const rect = heroRef.current.getBoundingClientRect();
+    const nx = ((event.clientX - rect.left) / rect.width) * 2 - 1;
+    const ny = ((event.clientY - rect.top) / rect.height) * 2 - 1;
+    pointerX.set(Math.max(-1, Math.min(1, nx)));
+    pointerY.set(Math.max(-1, Math.min(1, ny)));
+  };
+
+  const handleMouseLeave = () => {
+    pointerX.set(0);
+    pointerY.set(0);
+  };
 
   const cycleSession = () => {
     setSessionIndex(prev => (prev + 1) % PROFILE.terminalSessions.length);
@@ -21,12 +54,22 @@ export default function Hero() {
   };
 
   return (
-    <section className="hero" aria-label="Introduction">
-      <div className="hero__glow" aria-hidden="true">
+    <section
+      ref={heroRef}
+      className="hero"
+      aria-label="Introduction"
+      onMouseMove={handleMouseMove}
+      onMouseLeave={handleMouseLeave}
+    >
+      <motion.div
+        className="hero__glow"
+        aria-hidden="true"
+        style={reduced ? undefined : { x: glowX, y: glowY }}
+      >
         <div className="hero__glow-inner">
           <img src={heroGlow} alt="" width={1200} height={1200} />
         </div>
-      </div>
+      </motion.div>
 
       <div className="section-inner hero__inner">
         <div className="hero__grid-lines" aria-hidden="true">
@@ -144,6 +187,16 @@ export default function Hero() {
             initial={reduced ? { opacity: 0 } : { opacity: 0, y: 24, scale: 0.98 }}
             animate={reduced ? { opacity: 1 } : { opacity: 1, y: 0, scale: 1 }}
             transition={{ duration: reduced ? 0.16 : 0.7, delay: reduced ? 0 : 0.14, ease: EASE_EXPO }}
+            style={
+              reduced
+                ? undefined
+                : {
+                    x: portraitX,
+                    y: portraitY,
+                    rotate: portraitRotate,
+                    transformOrigin: 'bottom center'
+                  }
+            }
           >
             <img
               src={divyamHero}
