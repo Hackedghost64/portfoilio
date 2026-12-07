@@ -37,7 +37,7 @@ export default function Hero() {
           <span className="hero__grid-line hero__grid-line--5" />
         </div>
 
-        <div className="hero__layout">
+        <div className="hero__stage">
           <div className="hero__left">
             <motion.h1
               className="hero__headline"
@@ -83,9 +83,7 @@ export default function Hero() {
                 </motion.a>
               </div>
             </motion.div>
-          </div>
 
-          <div className="hero__right">
             <motion.button
               type="button"
               className="terminal-card"
@@ -93,7 +91,7 @@ export default function Hero() {
               aria-label="Cycle live terminal command preview"
               initial={reduced ? { opacity: 0 } : { opacity: 0, y: 16 }}
               animate={reduced ? { opacity: 1 } : { opacity: 1, y: 0 }}
-              transition={{ duration: reduced ? 0.16 : 0.6, delay: reduced ? 0 : 0.12, ease: EASE_EXPO }}
+              transition={{ duration: reduced ? 0.16 : 0.6, delay: reduced ? 0 : 0.2, ease: EASE_EXPO }}
               whileTap={{ scale: 0.985 }}
             >
               <div className="terminal-card__header">
@@ -113,7 +111,7 @@ export default function Hero() {
                   animate={reduced ? { opacity: 1 } : { opacity: 1, y: 0 }}
                   exit={reduced ? { opacity: 0 } : { opacity: 0, y: -4 }}
                   transition={{ duration: 0.18, ease: EASE_EXPO }}
-                  style={{ display: 'flex', flexDirection: 'column', gap: '14px', width: '100%' }}
+                  style={{ display: 'flex', flexDirection: 'column', gap: '10px', width: '100%' }}
                 >
                   <p className="terminal-card__line terminal-card__line--cmd">
                     <span className="terminal-card__glyph">$ </span>
@@ -139,22 +137,21 @@ export default function Hero() {
 
               <div className="terminal-card__cursor" aria-hidden="true" />
             </motion.button>
-
-            <motion.div
-              className="hero-portrait"
-              initial={reduced ? { opacity: 0 } : { opacity: 0, y: 20, scale: 0.97 }}
-              animate={reduced ? { opacity: 1 } : { opacity: 1, y: 0, scale: 1 }}
-              transition={{ duration: reduced ? 0.16 : 0.65, delay: reduced ? 0 : 0.18, ease: EASE_EXPO }}
-              whileHover={reduced ? undefined : { y: -3, scale: 1.015 }}
-            >
-              <img
-                src={divyamAvatar}
-                alt="3D stylized cartoon portrait of Divyam Gupta"
-                width={320}
-                height={320}
-              />
-            </motion.div>
           </div>
+
+          <motion.div
+            className="hero-portrait"
+            initial={reduced ? { opacity: 0 } : { opacity: 0, y: 24, scale: 0.97 }}
+            animate={reduced ? { opacity: 1 } : { opacity: 1, y: 0, scale: 1 }}
+            transition={{ duration: reduced ? 0.16 : 0.7, delay: reduced ? 0 : 0.14, ease: EASE_EXPO }}
+          >
+            <img
+              src={divyamAvatar}
+              alt="3D stylized cartoon portrait of Divyam Gupta"
+              width={600}
+              height={600}
+            />
+          </motion.div>
         </div>
 
         <motion.div
