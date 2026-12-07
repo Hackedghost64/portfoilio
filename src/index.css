@@ -1613,6 +1613,83 @@ button:focus-visible,
 }
 
 /* =========================================================
+   SPLASH OPENER (SIGNATURE + SPLIT CURTAIN)
+   ========================================================= */
+.splash-opener {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  pointer-events: auto;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.splash-opener--reduced {
+  background: var(--bg-base);
+  pointer-events: none;
+}
+
+.splash-curtain {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 50%;
+  background: var(--bg-base);
+  will-change: transform;
+}
+
+.splash-curtain--top {
+  top: 0;
+  background-image: radial-gradient(
+    ellipse 70% 100% at 50% 100%,
+    rgba(214, 255, 77, 0.11) 0%,
+    rgba(10, 10, 11, 0) 72%
+  );
+}
+
+.splash-curtain--bottom {
+  bottom: 0;
+  background-image: radial-gradient(
+    ellipse 70% 100% at 50% 0%,
+    rgba(214, 255, 77, 0.11) 0%,
+    rgba(10, 10, 11, 0) 72%
+  );
+}
+
+.splash-seam {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(214, 255, 77, 0.65) 50%,
+    transparent 100%
+  );
+  transform-origin: center;
+  z-index: 2;
+}
+
+.splash-signature-wrap {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-inline: 24px;
+  pointer-events: none;
+}
+
+.splash-signature-svg {
+  width: min(1040px, 100%);
+  height: auto;
+  overflow: visible;
+}
+
+/* =========================================================
    RESPONSIVE BREAKPOINTS
    ========================================================= */
 @media (max-width: 1200px) {

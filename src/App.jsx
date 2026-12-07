@@ -1,6 +1,7 @@
 import { useCallback, useRef, useState } from 'react';
 import { MotionConfig } from 'motion/react';
 
+import SplashOpener from './components/SplashOpener';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import WorkSection from './components/WorkSection';
@@ -11,9 +12,14 @@ import ProjectModal from './components/ProjectModal';
 import Toast from './components/Toast';
 
 export default function App() {
+  const [showSplash, setShowSplash] = useState(true);
   const [activeProject, setActiveProject] = useState(null);
   const [toastMessage, setToastMessage] = useState('');
   const toastTimer = useRef(null);
+
+  const handleSplashComplete = useCallback(() => {
+    setShowSplash(false);
+  }, []);
 
   const showToast = useCallback(message => {
     setToastMessage(message);
@@ -40,6 +46,8 @@ export default function App() {
   return (
     <MotionConfig reducedMotion="user">
       <div id="top" className="page-shell">
+        {showSplash && <SplashOpener onComplete={handleSplashComplete} />}
+
         <Navbar />
         <main>
           <Hero />
