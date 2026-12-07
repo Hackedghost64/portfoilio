@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import heroGlow from '../assets/figma/hero-glow.svg';
 import terminalDot from '../assets/figma/terminal-dot.svg';
-import divyamAvatar from '../assets/divyam-avatar.jpg';
+import divyamHero from '../assets/divyam-hero.png';
 import { PROFILE } from '../data/portfolioData';
 import { EASE_EXPO, SPRING_UI } from './MotionPrimitives';
 
@@ -141,15 +141,15 @@ export default function Hero() {
 
           <motion.div
             className="hero-portrait"
-            initial={reduced ? { opacity: 0 } : { opacity: 0, y: 24, scale: 0.97 }}
+            initial={reduced ? { opacity: 0 } : { opacity: 0, y: 24, scale: 0.98 }}
             animate={reduced ? { opacity: 1 } : { opacity: 1, y: 0, scale: 1 }}
             transition={{ duration: reduced ? 0.16 : 0.7, delay: reduced ? 0 : 0.14, ease: EASE_EXPO }}
           >
             <img
-              src={divyamAvatar}
-              alt="3D stylized cartoon portrait of Divyam Gupta"
-              width={600}
-              height={600}
+              src={divyamHero}
+              alt="3D Ghibli-style cartoon portrait of Divyam Gupta"
+              width={1024}
+              height={1024}
             />
           </motion.div>
         </div>

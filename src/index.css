@@ -110,7 +110,7 @@ button:focus-visible,
   display: flex;
   align-items: center;
   justify-content: space-between;
-  height: 88px;
+  height: 76px;
 }
 
 .brand-link {
@@ -295,7 +295,7 @@ button:focus-visible,
 
 .hero__inner {
   position: relative;
-  padding-top: 72px;
+  padding-top: 28px;
 }
 
 .hero__grid-lines {
@@ -355,7 +355,7 @@ button:focus-visible,
 .hero__stage {
   position: relative;
   z-index: 2;
-  min-height: 580px;
+  min-height: 540px;
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
@@ -367,14 +367,14 @@ button:focus-visible,
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  max-width: 780px;
-  padding-bottom: 44px;
+  max-width: 720px;
+  padding-bottom: 18px;
   min-width: 0;
 }
 
 .hero__headline {
   font-family: var(--font-serif);
-  font-size: clamp(54px, 8.6vw, 124px);
+  font-size: clamp(50px, 7.8vw, 112px);
   line-height: 0.96;
   letter-spacing: -0.03em;
 }
@@ -398,7 +398,7 @@ button:focus-visible,
 }
 
 .terminal-card {
-  margin-top: 28px;
+  margin-top: 20px;
   width: min(350px, 100%);
   padding: 14px 18px;
   border-radius: 16px;
@@ -418,22 +418,20 @@ button:focus-visible,
 
 .hero-portrait {
   position: absolute;
-  right: -20px;
+  right: -36px;
   bottom: 0;
-  z-index: 1;
-  width: clamp(420px, 43vw, 600px);
-  height: clamp(420px, 43vw, 600px);
+  z-index: 2;
+  width: clamp(500px, 46vw, 660px);
+  height: clamp(500px, 46vw, 660px);
   pointer-events: none;
-  -webkit-mask-image: radial-gradient(ellipse 72% 76% at 52% 48%, #000 54%, transparent 94%);
-  mask-image: radial-gradient(ellipse 72% 76% at 52% 48%, #000 54%, transparent 94%);
 }
 
 .hero-portrait img {
   display: block;
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  object-position: center 15%;
+  object-fit: contain;
+  object-position: bottom right;
 }
 
 .terminal-card__header {
@@ -516,8 +514,8 @@ button:focus-visible,
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 28px;
-  margin-top: 36px;
+  gap: 22px;
+  margin-top: 24px;
 }
 
 .hero__intro {
@@ -551,7 +549,7 @@ button:focus-visible,
   display: flex;
   flex-direction: column;
   gap: 8px;
-  padding: 28px 16px 32px 28px;
+  padding: 20px 16px 22px 28px;
 }
 
 .meta-cell:first-child {
@@ -1736,9 +1734,13 @@ button:focus-visible,
     position: relative;
     right: auto;
     bottom: auto;
-    width: min(440px, 100%);
-    height: min(440px, 90vw);
+    width: min(460px, 100%);
+    height: min(460px, 95vw);
     margin: 0 auto;
+  }
+
+  .hero-portrait img {
+    object-position: bottom center;
   }
 
   .featured-card {
@@ -1838,8 +1840,8 @@ button:focus-visible,
 
   .hero-portrait {
     width: 100%;
-    max-width: 340px;
-    height: 330px;
+    max-width: 360px;
+    height: 350px;
   }
 
   .hero__actions {
@@ -1847,7 +1849,7 @@ button:focus-visible,
   }
 
   .meta-wrap {
-    padding-top: 48px;
+    padding-top: 0;
   }
 
   .meta-strip {
